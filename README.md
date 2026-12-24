@@ -5,3 +5,5 @@ A browser 3D exploration and driving game by SWP Filmworks: deliver film prints 
 **Play:** https://playprintrunner.github.io
 
 Runs in a desktop browser (Chrome or Edge recommended). WASD to move, mouse to look, M for the map.
+
+© 2026 SWP Filmworks. All rights reserved.

@@ -40,6 +40,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#0b100e;color:var(--in
 .card{max-width:440px;display:grid;gap:18px}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(56px,11vw,112px);line-height:.86;margin:0;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
 h1 span{color:var(--moss)}
+#cpr{float:right;font:500 11px/1.4 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.03em;text-transform:none;color:var(--dim)}
 .subt{margin:0;font:700 clamp(20px,2vw,28px)/1.1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e8b84a}
 .sub{font-size:13px;color:var(--dim);line-height:1.6;margin:0;max-width:52ch}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:12px;align-items:center}
@@ -318,7 +319,7 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
     <div id="goalBest"></div>
     <div class="mode" role="radiogroup" aria-label="Mode" style="display:none"><button id="mWalk" role="radio" aria-checked="true">Walk</button><button id="mDrive" role="radio" aria-checked="false">Drive</button></div>
     <div class="mode small" id="steerSel" role="radiogroup" aria-label="Steering" hidden style="display:none"><button id="sEasy" role="radio" aria-checked="true">Easy · mouse steers</button><button id="sWheel" role="radio" aria-checked="false">Wheel steering</button></div>
-    <div class="keysHead">SHORTCUTS</div>
+    <div class="keysHead">SHORTCUTS<span id="cpr">© 2026 SWP Filmworks. All rights reserved.</span></div>
     <div class="keys" id="kEasy" hidden>
       <span class="k"><kbd>Mouse</kbd></span><span>Steer</span>
       <span class="k"><kbd>Left mouse</kbd></span><span>Go</span>
@@ -13383,8 +13384,8 @@ function sfBuild(F,group,X0,Z0,blds,ck){const _pre=new Set(group.children);for(l
     /* landing rails, leaving the mouth and the ramp open */for(const sd of [-1,1]){Bx(.08,1.05,4.2,bx+sd*2.45,FL,bz0+31.4,0xf2c21b);fulRod(Pt,[bx+sd*2.45,FL+1.05,bz0+29.3],[bx+sd*2.45,FL+1.05,bz0+33.5],.06,0xf2c21b);sol(bx+sd*2.45-.2,bx+sd*2.45+.2,bz0+29.3,bz0+33.6,FL+1.1,FL-.3);}
     sign(['VISITOR CENTRE ↑','TOURS OF THE WORKS · UP THE RAMP, INTO THE BOTTLE'],8,1.6,164,5.6,85.5,0,'#2a1206','#ffd27a');Bx(.3,4.8,.3,160.5,3,85.6,0x5a5e64);Bx(.3,4.8,.3,167.5,3,85.6,0x5a5e64);}
   /* the main sign: pop-art neon on a blob, up on two masts above everything, the same from both sides */
-  {const N=sfNeon(),mt=new THREE.MeshBasicMaterial({map:N.tex,transparent:true,alphaTest:.04,side:THREE.FrontSide,fog:false}),sx=222,sz=38,W=52,H=26,y=3+22+H/2,R=-.77,nx=Math.sin(R),nz=Math.cos(R),tx=Math.cos(R),tz=-Math.sin(R);
-    for(const [d,ry] of [[.35,R],[-.35,R+Math.PI]]){const m=mesh(new THREE.PlaneGeometry(W,H),mt,sx+nx*d,y,sz+nz*d);m.rotation.y=ry;}
+  {const N=sfNeon(),mt=new THREE.MeshBasicMaterial({map:N.tex,transparent:true,alphaTest:.04,side:THREE.FrontSide,fog:false}),sx=209,sz=46,W=52,H=26,y=3+22+H/2,R=-.77,nx=Math.sin(R),nz=Math.cos(R),tx=Math.cos(R),tz=-Math.sin(R);
+    for(const [d,ry] of [[.8,R],[-.8,R+Math.PI]]){const m=mesh(new THREE.PlaneGeometry(W,H),mt,sx+nx*d,y,sz+nz*d);m.rotation.y=ry;}
     for(const o of [-15,15]){const px=sx+tx*o,pz=sz+tz*o;Bx(1.1,22+H*.55,1.1,px,3,pz,0x2a2a30);Bx(3,.6,3,px,3,pz,0x5a5e64);sol(px-.7,px+.7,pz-.7,pz+.7,3+38);for(const q of [-1,1])fulRod(Pt,[px+tx*q*3,3.3,pz+tz*q*3],[px,3+14,pz],.18,0x2a2a30);}fulRod(Pt,[sx-tx*17,3+23.4,sz-tz*17],[sx+tx*17,3+23.4,sz+tz*17],.45,0x2a2a30);
     let ft=0;anim.push((t,dt)=>{if((ft-=dt)>0)return;ft=1/14;if(Math.hypot(P.x-F.x-sx,P.z-F.z-sz)>900)return;N.draw(t);});N.draw(0);}
   /* a viewing terrace on the quay, with coin telescopes */
