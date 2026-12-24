@@ -7,7 +7,9 @@
 @media (max-width:1100px){#menu .keys{grid-template-columns:repeat(3,auto 1fr)!important}}@media (max-width:760px){#menu .keys{grid-template-columns:repeat(2,auto 1fr)!important;font-size:15px!important}}
 </style></head><body>
 <meta charset="utf-8">
-<title>PRINTRUNNER</title>
+<title>Printrunner: Deliver the Picture</title>
+<meta name="description" content="A free browser game. Run film prints across a strange, enormous world after the Electronic Cinema Wars: flying buggies, movie palaces, drones and a lot of hot dogs.">
+<meta property="og:type" content="website"><meta property="og:title" content="Printrunner: Deliver the Picture"><meta property="og:description" content="Run film prints across a strange, enormous world after the Electronic Cinema Wars. Free in your browser."><meta property="og:url" content="https://playprintrunner.github.io/"><meta property="og:image" content="https://playprintrunner.github.io/cover.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Shrikhand&family=VT323&family=IM+Fell+English+SC&family=IM+Fell+English:ital@1&family=UnifrakturMaguntia&family=Barlow+Condensed:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -38,6 +40,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#0b100e;color:var(--in
 .card{max-width:440px;display:grid;gap:18px}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(56px,11vw,112px);line-height:.86;margin:0;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
 h1 span{color:var(--moss)}
+.subt{margin:0;font:700 clamp(20px,2vw,28px)/1.1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e8b84a}
 .sub{font-size:13px;color:var(--dim);line-height:1.6;margin:0;max-width:52ch}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:12px;align-items:center}
 .k{display:inline-flex;gap:4px}
@@ -235,7 +238,7 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
 @media (min-width:700px){#menu .keys{grid-template-columns:repeat(2,auto 1fr);gap:5px 12px}}
 @media (min-width:1080px){#menu .keys{grid-template-columns:repeat(3,auto 1fr)}}
 #menu.f1 h1{font-size:clamp(38px,7vw,72px)}#menu.f1>.card{gap:10px}
-#menu.f2 .sub{display:none}#menu.f2 .keys{font-size:11px;gap:3px 10px}#menu.f2 kbd{font-size:10px;padding:1px 5px}
+#menu.f2 .sub{display:none}#menu.f2 .subt{font-size:18px}#menu.f2 .keys{font-size:11px;gap:3px 10px}#menu.f2 kbd{font-size:10px;padding:1px 5px}
 #menu.f3 h1{font-size:34px}#menu.f3 #seed,#menu.f3 #gpu{display:none}#menu.f3 .mode.small button{font-size:13px;padding:4px 10px}#menu.f3 .row button{padding-top:5px;padding-bottom:5px}
 #menu.f4 .keys{font-size:10px;gap:1px 8px}#menu.f4>.card{gap:6px}
 </style>
@@ -294,6 +297,7 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
   <div class="card">
     <canvas id="prLogo3d" style="display:block;width:100%;max-width:440px;height:170px;margin:-10px 0 -6px -40px"></canvas>
     <h1>Print<span>runner</span></h1>
+    <p class="subt">Deliver the Picture</p>
     <p class="sub">An endless world built as you walk. Forests, lakes, cities on a road grid, and tunnels carved through the mountains. Nothing to dig, nothing to build. Just keep going.</p>
     <div id="runResult" hidden></div>
     <div class="row">
@@ -5600,7 +5604,7 @@ function splashStart(){let seen=false;try{seen=localStorage.getItem('wf_intro_v1
   +'#splash .logo canvas{display:block;width:100%;height:min(34vh,330px)}'
   +'body.spl>*:not(#splash):not(#c){visibility:hidden!important}'
   +'#splash .logo h1{white-space:nowrap;font-size:clamp(48px,9.5vw,150px);color:#f2efe6;text-shadow:0 6px 0 rgba(0,0,0,.35),0 0 40px rgba(0,0,0,.6);margin-top:-1vh}'
-  +'#splash .tag{margin-top:1.2vh;font:700 clamp(13px,1.5vw,19px)/1 ui-monospace,monospace;letter-spacing:.5em;color:#e8b84a;text-shadow:0 2px 6px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.85),0 0 3px #000}'
+  +'#splash .tag{margin-top:.8vh;white-space:nowrap;font:800 clamp(24px,4.3vw,66px)/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.09em;color:#ffc94a;text-shadow:0 3px 0 #1a1008,0 0 10px #000,0 2px 6px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.85),0 0 3px #000}'
   +'#splash .skip{position:absolute;right:3vw;bottom:calc(10vh + 14px);font:600 12px/1 ui-monospace,monospace;letter-spacing:.2em;color:rgba(242,239,230,.6)}'
   +'#splash .slate{position:absolute;left:3vw;top:calc(10vh + 14px);font:600 12px/1 ui-monospace,monospace;letter-spacing:.2em;color:rgba(242,239,230,.55)}'
   +'canvas.splGrade{filter:brightness(.82)}';
