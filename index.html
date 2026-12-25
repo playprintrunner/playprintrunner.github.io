@@ -324,7 +324,7 @@ canvas#c.mini{z-index:21;border-radius:6px;inset:auto}
       <span class="k"><kbd>Mouse</kbd></span><span>Steer</span>
       <span class="k"><kbd>Left mouse</kbd></span><span>Go</span>
       <span class="k"><kbd>Right mouse</kbd></span><span>Brake</span>
-      <span class="k"><kbd>Scroll</kbd></span><span>Top speed</span>
+      <span class="k"><kbd>Scroll</kbd><kbd>↑↓</kbd></span><span>Top speed</span>
       <span class="k"><kbd>Double-click</kbd></span><span>Cruise</span>
       <span class="k"><kbd>Shift</kbd></span><span>Boost</span>
       <span class="k"><kbd>Space</kbd></span><span>Fly / land</span>
@@ -5329,6 +5329,8 @@ function hyperTick(dt){if(!started||mode!=='drive'){Bg.hyT=0;return;}const v=Mat
   if(!Bg.hyper){if(!GAME.broken&&Bg.vset>=166.5&&v>=157){Bg.hyT=(Bg.hyT||0)+dt;if(Bg.hyT>2.5){Bg.hyper=true;Bg.hyT=0;Bg.hyLow=0;sfxBell();toast('STAGE 2 · scroll up for up to 1,500 km/h · parts wear fast up here');}}else Bg.hyT=Math.max(0,(Bg.hyT||0)-dt*2);}
   else{Bg.hyLow=v<120||GAME.broken?(Bg.hyLow||0)+dt:0;if(Bg.hyLow>1.5){Bg.hyper=false;if(Bg.vset>167)Bg.vset=167;toast('Back to stage 1');}}}
 addEventListener('keydown',e=>{if(!started||mode!=='drive')return;if(e.code==='KeyX')bumpSpeed(1);if(e.code==='KeyZ')bumpSpeed(-1);});
+/* (Dec 25) UP and DOWN set the top speed, like the scroll wheel, while something else is on the gas (mouse, W or cruise). With nothing else on the gas they still drive and brake */
+addEventListener('keydown',e=>{const up=e.code==='ArrowUp';if(!up&&e.code!=='ArrowDown')return;if(!started||mode!=='drive'||mapOpen||SKB.on||!(mouseHeld||keys.KeyW||Bg.cruise))return;const tg=document.activeElement&&document.activeElement.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;keys[e.code]=false;TUT.wheel=true;bumpSpeed(up?1:-1);});
 document.getElementById('bmovie').onclick=()=>{IA.auto=true;if(movie.video)bMovie(true);else toast('B-movie night: head to a drive-in (O · Places)');};
 document.getElementById('loadmovie').onclick=()=>document.getElementById('movieIn').click();
 document.getElementById('movieIn').onchange=e=>{loadMovie(e.target.files[0]);e.target.value='';};
@@ -5498,14 +5500,14 @@ document.getElementById('tutAgain').onclick=()=>{try{localStorage.removeItem('wf
 /* runner training: one step at a time, each finished by doing it */
 const TUT={step:-1,t:0,off:false,wheel:false,fly:0,showT:0};
 const HINT={el:null,t:null,seen:null,gap:12,show:0,save:0};
-const HINTS=[['v','V hops you out of the rig to walk around. Press V again to climb back in.',()=>true],
+const HINTS=[['c','C hops you out of the rig to walk around. Press C again to climb back in.',()=>true],
  ['walk','On foot: W A S D to move, the mouse to look around, SPACE to jump.',()=>mode==='walk'],
  ['drive','Driving: hold the LEFT mouse button to go, move the mouse to steer, RIGHT button to brake.',()=>mode==='drive'&&!Bg.fly],
  ['fly','SPACE takes off. E climbs, Q dives, and SPACE again lands.',()=>mode==='drive'&&!Bg.fly],
  ['land','You’re flying. Press SPACE again to come down for a landing.',()=>mode==='drive'&&Bg.fly],
  ['tab','TAB (or M) opens the map and console. Your print jobs and assignments are in there.',()=>true],
  ['search','In the map, type in the search box to find any place: the Globe, Guffaws, mini golf, the food court…',()=>true],
- ['speed','Roll the scroll wheel (or press X and Z) to change your top speed.',()=>mode==='drive'],
+ ['speed','Roll the scroll wheel to change your top speed, or tap the UP and DOWN arrows while you’re on the gas.',()=>mode==='drive'],
  ['doors','Walk up to a door, a counter or a ride and click to go in or play.',()=>mode==='walk'],
  ['stuck','Stuck? R rights the rig, T calls a tow truck, F calls the repair drone.',()=>mode==='drive'],
  ['food','Hungry? H points you to the nearest Bun Voyage.',()=>true],
@@ -5526,7 +5528,7 @@ function hintTick(dt){if(!started)return;if(HINT.t===null){let t=0;try{t=+(local
 const TUT_STEPS=[
  {tx:'Get in your rig: press C.',ok:()=>mode==='drive'},
  {tx:'Hold the LEFT mouse button to go. Move the mouse to steer. RIGHT button brakes.',ok:()=>mode==='drive'&&Math.abs(Bg.v)>14},
- {tx:'Roll the scroll wheel to set your top speed (up to 600 km/h).',ok:()=>TUT.wheel},
+ {tx:'Roll the scroll wheel, or tap UP and DOWN while on the gas, to set your top speed (up to 600 km/h).',ok:()=>TUT.wheel},
  {tx:'Press SPACE to take off. E climbs, Q drops, SPACE again to land.',ok:()=>TUT.fly>2.5},
  {tx:'Open the console with TAB and take a print job. Deliver before the deadline for full pay.',ok:()=>!!GAME.job,skip:40},
  {tx:'SpeedEFilm drones hunt your routes. When the guns pop up, hold SHIFT to fire. The mouse aims.',ok:()=>GUN.firing,skip:30},
@@ -10897,7 +10899,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-11-30 09:30',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-12-25 11:00',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
@@ -30722,7 +30724,7 @@ function dashDraw(){const g=DASH.g;if(!g||!g.fillRect)return;const W=744,H=208,t
   /* the card on the dash */const c=DASH.jc.getContext('2d');if(c&&c.fillRect){c.setTransform(2,0,0,2,0,0);c.fillStyle='#f3e6c8';c.fillRect(0,0,200,130);c.fillStyle='#8a1a1a';c.font='900 20px Arial';c.textAlign='left';c.textBaseline='alphabetic';c.fillText('JOB CARD',12,26);c.fillStyle='#111';c.font='700 15px Arial';if(J){let a='',b='';try{a=J.from.name||'';b=J.to.name||'';}catch(e){}c.fillText((J.film?String(J.film).slice(0,21):J.kind==='reels'?'REELS':'ONE PRINT'),12,50);c.fillText('FROM '+String(a).slice(0,17),12,72);c.fillText('TO '+String(b).slice(0,19),12,94);c.fillText(J.pay!=null?'PAYS '+money(J.pay):'',12,116);}else{c.fillText('NOTHING ON THE BOOK',12,56);c.fillText('GO AND FIND WORK',12,80);}DASH.jt.needsUpdate=true;}}
 /* THE VIEW (Dec 18): V steps through three views, walking or driving. WIDE is the camera behind you, as it always was. MEDIUM comes in close:
    on foot, over your shoulder with your head in frame; in the rig, the driver's seat with the dash. CLOSE is only what your eyes would see:
-   no body on foot, and no car at all when driving or flying. (L now gets you in and out of the rig.) */
+   no body on foot, and no car at all when driving or flying. (C gets you in and out of the rig.) */
 function dashGlass(){/* the windscreen's damage, drawn on the glass itself: one starred crack for every dozen points of it */const D=sefDmg(),n=Math.min(9,Math.ceil(D.glass/12)),c=DASH.gc,g=c.getContext('2d');if(!g||!g.fillRect||DASH.gn===n)return;DASH.gn=n;g.clearRect(0,0,512,256);{const k=(1-.81/1.04)/2*512;g.beginPath();g.moveTo(k,256);g.lineTo(512-k,256);g.lineTo(512,0);g.lineTo(0,0);g.closePath();g.fillStyle='rgba(170,215,240,.08)';g.fill();g.strokeStyle='rgba(235,248,255,.32)';g.lineWidth=2;g.stroke();g.save();g.clip();g.fillStyle='rgba(255,255,255,.04)';g.beginPath();g.moveTo(120,256);g.lineTo(200,256);g.lineTo(330,0);g.lineTo(250,0);g.closePath();g.fill();g.restore();}
   let sd=91;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};for(let k=0;k<n;k++){const y=30+r()*196,x=256+(r()-.5)*(440-y*.45),rays=5+((r()*4)|0);g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.arc(x,y,3+r()*3,0,7);g.fill();
     for(let q=0;q<rays;q++){let a=q/rays*6.283+r(),px=x,py=y;g.strokeStyle='rgba(255,255,255,'+(.5+r()*.35)+')';g.lineWidth=1+r()*1.4;g.beginPath();g.moveTo(px,py);const segs=3+((r()*4)|0);for(let u=0;u<segs;u++){a+=(r()-.5)*.9;const l=14+r()*34;px+=Math.cos(a)*l;py+=Math.sin(a)*l;g.lineTo(px,py);}g.stroke();}
