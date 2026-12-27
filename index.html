@@ -5510,7 +5510,7 @@ const HINTS=[['c','C hops you out of the rig to walk around. Press C again to cl
  ['speed','Roll the scroll wheel to change your top speed, or tap the UP and DOWN arrows while you’re on the gas.',()=>mode==='drive'],
  ['doors','Walk up to a door, a counter or a ride and click to go in or play.',()=>mode==='walk'],
  ['stuck','Stuck? R rights the rig, T calls a tow truck, F calls the repair drone.',()=>mode==='drive'],
- ['food','Hungry? H points you to the nearest Bun Voyage.',()=>true],
+ ['food','Hungry? Red beams of light mark the nearest Bun Voyage stands.',()=>true],
  ['esc','Esc frees the mouse and opens the menu. Click the game to grab the mouse again.',()=>true],
  ['repair','Damaged? K jets you to the HQ motor pool. Park on the glowing bay and the crew fixes you up.',()=>{const D=sefDmg();return D.glass+D.hood+D.wheels>0;}],
  ['snap','P takes a snapshot. N moves the clock on, from day to night and back.',()=>true],['F2','Found a bug or have an idea? Press F2 any time to send a note to the developer.',()=>true]];
@@ -5533,7 +5533,7 @@ const TUT_STEPS=[
  {tx:'Open the console with TAB and take a print job. Deliver before the deadline for full pay.',ok:()=>!!GAME.job,skip:40},
  {tx:'SpeedEFilm drones hunt your routes. When the guns pop up, hold SHIFT to fire. The mouse aims.',ok:()=>GUN.firing,skip:30},
  {tx:'A downed drone drops its print. Here is a practice one, dead ahead: press G and the rig swoops down and grabs it by itself.',start:()=>{TUT.salv0=GAME.salv||0;if(!SALV.length){const x=P.x-Math.sin(P.yaw)*160,z=P.z-Math.cos(P.yaw)*160;salvDrop(x,Math.max(groundAt(x,z,1e5),FLOAT),z);}},ok:()=>(GAME.salv||0)>TUT.salv0,skip:50},
- {tx:'Low on fuel? Gas stations are on the map. Broken down? F calls the repair drone. Hungry? H finds a Bun Voyage. B turns on the news radio. Good luck, runner.',ok:()=>false,skip:10}];
+ {tx:'Low on fuel? Gas stations are on the map. Broken down? F calls the repair drone. Hungry? Red beams mark the nearest Bun Voyage stands. B turns on the news radio. Good luck, runner.',ok:()=>false,skip:10}];
 function tutStart(){let seen=false;try{seen=localStorage.getItem('wf_tut_v1')==='1';}catch(e){}if(seen||TUT.off)return;TUT.step=mode==='drive'?1:0;TUT.t=0;TUT.wheel=false;TUT.fly=0;tutShow();}
 function tutShow(){const S=TUT_STEPS[TUT.step];if(!S){tutEnd();return;}$('tut').hidden=false;$('tut').classList.toggle('done',TUT.step===TUT_STEPS.length-1);$('tutN').textContent='STEP '+(TUT.step+1)+' / '+TUT_STEPS.length;
   if(S.start){try{S.start();}catch(e){}}const el=$('tutTx');el.textContent='';TUT.type=S.tx;TUT.tch=0;}
@@ -10900,7 +10900,7 @@ function fbOpen(){if(!FB.el){const st=document.createElement('style');st.textCon
 function fbClose(){if(!FB.el)return;FB.el.classList.remove('on');FB.on=false;try{document.activeElement&&document.activeElement.blur();}catch(e){}}
 function fbSend(){const t=FB.el.querySelector('#fbNote'),n=FB.el.querySelector('#fbName'),h=FB.el.querySelector('.h'),note=t.value.trim();if(!note){fbClose();return;}
   try{localStorage.setItem('pr_fbname',n.value.trim());}catch(e){}
-  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-12-25 16:50',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
+  const body=JSON.stringify({name:n.value.trim()||'anon',build:'2026-12-26 21:30',note,place:FB.where||'',x:Math.round(P.x),z:Math.round(P.z),mode});
   h.className='h';h.textContent='Sending…';
   fetch(FB.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{t.value='';h.className='h ok';h.textContent='Sent — thank you!';setTimeout(fbClose,900);})
     .catch(()=>{h.className='h';h.textContent='Could not send (offline?). Your note is still here — try Enter again.';});}
@@ -29769,9 +29769,9 @@ function jobLiteral(j,dt){padBuild();if(!j.pad)j.pad=jobPadAt(j);const pd=j.pad,
   // stage 1: in your hands, or riding in the back
   if(mode==='drive'&&j.hand==='hands'){j.hand='car';j.xfIn=false;toast('Print stowed in the back');}
   if(mode==='drive'&&dP<90&&slow&&j.hand==='car')hint('Park and hop out (C) · the print comes with you');
-  if(mode==='drive')j.inCar=true;if(mode!=='walk'||busy)return;const rear=carRear(),dR=rear?Math.hypot(P.x-rear.x,P.z-rear.z):1e9;/* stepping out of the buggy at the place the print is going: it comes out of the back and into your hands by itself */if(j.inCar){j.inCar=false;if(j.hand==='car'&&dP<=90&&!j.xfIn){j.hand='hands';if(rear){j.xfIn=true;xfStart(rear,handsAt,n,()=>{j.xfIn=false;});}toast('Print in hand · walk it to the glowing spot');return;}}
+  if(mode==='drive')j.inCar=true;if(mode!=='walk'||busy)return;const rear=carRear(),dR=rear?Math.hypot(P.x-rear.x,P.z-rear.z):1e9;/* stepping out of the buggy at the place the print is going: it comes out of the back and into your hands by itself */if(j.inCar){j.inCar=false;if(j.hand==='car'&&dP<=90&&!j.xfIn){j.hand='hands';if(rear){j.xfIn=true;xfStart(rear,handsAt,n,()=>{j.xfIn=false;});}toast(diDoor(j.to)?'Print in hand · take it in at the snack bar door':'Print in hand · walk it to the glowing spot');return;}}
   if(j.hand==='hands'&&dR<1.7&&dP>45){j.xfIn=true;xfStart(handsAt(),()=>rear,n,()=>{j.hand='car';j.xfIn=false;toast('Loaded in the back · drive it to '+j.to.name);});return;}
-  if(j.hand==='car'&&dR<1.7&&dP<=200){j.hand='hands';j.xfIn=true;xfStart(rear,handsAt,n,()=>{j.xfIn=false;});toast('Print in hand · walk it to the glowing spot');return;}
+  if(j.hand==='car'&&dR<1.7&&dP<=200){j.hand='hands';j.xfIn=true;xfStart(rear,handsAt,n,()=>{j.xfIn=false;});toast(diDoor(j.to)?'Print in hand · take it in at the snack bar door':'Print in hand · walk it to the glowing spot');return;}
   if(j.hand==='car'&&dR>=1.7&&dP<12)hint('The print is still in the back of the buggy · go back and lift it out');
   if(j.hand==='hands'&&dP<12&&dP>=1.6)hint('Walk right up to the PRINT RETURN rack · the print sets down by itself');
   if(j.hand==='hands'&&dP<1.6&&Math.abs(P.y-pd.y)<2.2){const spot=new THREE.Vector3(pd.x,pd.y+.6,pd.z);j.xfIn=true;xfStart(handsAt(),()=>spot,n,null,5);
@@ -29886,11 +29886,13 @@ let beacT=0;
    from where you stand, but buildings and hills in front of it hide it (the old over-the-sky pass let it show through everything) */
 function beaconPlace(b,w,h,d){if(b.m.parent!==scene)scene.add(b.m);const lim=camera.far*.72,cam=camera.position;if(d<=lim){b.m.position.set(b.x,b.y,b.z);b.m.scale.set(w,h,w);return;}
   const k=lim/d;b.m.position.set(cam.x+(b.x-cam.x)*k,cam.y+(b.y-cam.y)*k,cam.z+(b.z-cam.z)*k);b.m.scale.set(w*k,h*k,w*k);}
+// a drive-in's rack is inside, behind the snack counter: the job beam rises from over the snack bar door
+function diDoor(t){if(!t||t.key==='studio'||(t.key&&exBuilt.has(t.key)))return null;const d=driveInList(t.x,t.z,60).find(q=>q.key===t.key);if(!d)return null;const c=Math.cos(d.ry||0),s=Math.sin(d.ry||0);return [d.x+6.6*c+15*s,d.z-6.6*s+15*c];}
 function beaconTick(dt){beacT-=dt;const cam=camera.position,now=performance.now()/1000;
   if(beacT<=0){beacT=.7;const L=gasList(P.x,P.z,3500).filter(s=>!s.ash).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z)).slice(0,12);
     for(let i=1;i<BEAC.length;i++){const s=L[i-1],b=BEAC[i];b.m.visible=!!s;if(s){const p=gasPads(s).find(q=>q.open)||gasPads(s)[0];b.x=s.x-s.rz*p.a+s.rx*p.f;b.z=s.z+s.rx*p.a+s.rz*p.f;b.y=s.g+.2;b.m.material=s.wild?gasBeamMat:townBeamMat;}}}
-  const t=jobTarget(),jb=BEAC[0];jb.m.visible=!!t&&started;if(t){jb.x=t.x;jb.z=t.z;if(!jb.ty||jb.tk!==t){jb.tk=t;sample(t.x,t.z);jb.ty=S_h;}jb.y=jb.ty;}
-  jobRing.visible=jb.m.visible;if(t){const r=jobR(t);jobRing.position.set(t.x,jb.y+.6+Math.sin(now*2)*.2,t.z);jobRing.scale.setScalar(r);}
+  const t=jobTarget(),jb=BEAC[0];jb.m.visible=!!t&&started;if(t){if(!jb.ty||jb.tk!==t){jb.tk=t;sample(t.x,t.z);jb.ty=S_h;const dr=diDoor(t);jb.dx=dr?dr[0]:t.x;jb.dz=dr?dr[1]:t.z;jb.up=dr?3.6:0;}jb.x=jb.dx;jb.z=jb.dz;jb.y=jb.ty+jb.up;}
+  jobRing.visible=jb.m.visible;if(t){const r=jobR(t);jobRing.position.set(t.x,jb.ty+.6+Math.sin(now*2)*.2,t.z);jobRing.scale.setScalar(r);}
   for(let i=0;i<BEAC.length;i++){const b=BEAC[i];if(!b.m.visible)continue;const d=Math.hypot(b.x-cam.x,b.z-cam.z);if(i&&d<60){b.m.visible=false;continue;}// stays out of your face when you are there
     const w=Math.max(i?1.6:2.2,d/(i?260:200));beaconPlace(b,w,i?520:420,d);}
   {const on=started&&GAME.foodOn&&GAME.food<50;if(beacT>=.69||!on){const L=on?hdList(P.x,P.z,4000).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z)).slice(0,6):[];
